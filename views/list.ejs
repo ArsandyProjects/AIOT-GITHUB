@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+
+
+<head>
+    <title>List Inventaris</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<nav class="navbar-custom">
+    <div class="container navbar-content">
+
+        <!-- LEFT SIDE -->
+        <div class="navbar-left">
+            <img src="/images/logo-univ.png" class="logo-img">
+            <img src="/images/logo-fsm.png" class="logo-img">
+            <img src="/images/logo-aiot.png" class="logo-img">
+
+            <div class="navbar-text">
+                <span class="navbar-title">
+                    INVENTARIS LAB AIOT
+                </span>
+                <span class="navbar-sub">
+                    Sistem Manajemen Inventaris Laboratorium
+                </span>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+            <div class="navbar-right">
+
+            <a href="/" class="btn btn-light btn-nav">
+                + Input Inventaris
+            </a>
+
+            <a href="/list" class="btn btn-light btn-nav">
+                📋 Data Inventaris
+            </a>
+
+            <a href="/logout" class="btn btn-danger btn-nav btn-logout">
+            ⎋ Logout
+            </a>
+
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    
+    <div>
+        <h5 class="fw-bold text-primary mb-1">
+            Data Inventaris Laboratorium AIoT
+        </h5>
+        <small class="text-muted">
+            Daftar seluruh barang yang terdaftar dalam sistem
+        </small>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a href="/export" class="btn btn-success btn-export" id="exportBtn">
+            📊 Export Data CSV
+        </a>
+
+    </div>
+
+</div>
+<hr>
+
+
+
+<!-- filter -->
+<div class="mb-3">
+    <form method="GET" action="/list" class="row g-2">
+        <div class="col-md-4">
+            <input type="text" 
+       name="search" 
+       class="form-control" 
+       placeholder="Cari Nama Barang"
+       value="<%= searchValue %>">
+
+        </div>
+        <div class="col-md-3">
+
+<div class="col-md-15">
+    <select name="kategori" class="form-select">
+        <option value="">-- Semua Kategori --</option>
+        <% kategoriList.forEach(function(k){ %>
+            <option value="<%= k.nama_kategori %>" 
+                <%= selectedKategori === k.nama_kategori ? "selected" : "" %>>
+                <%= k.nama_kategori %>
+            </option>
+        <% }) %>
+    </select>
+</div>
+
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary">Search</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+       
+        <tr>
+            <th style="width:80px;">ID</th>
+            <th style="min-width:100px;">Nama</th>
+            <th style="width:120px;">Kategori</th>
+            <th style="width:80px;">Jumlah</th>
+            <th style="width:120px;">Ruangan</th>
+            <th style="width:150px;">Asal</th>
+            <th style="width:90px;">Kondisi</th>
+            <th style="width:90px;">Tahun</th>
+            <th style="min-width:150px;">Keterangan</th>
+            <th style="width:80px;">Link</th>
+            <th style="width:100px;">Gambar</th>
+            <th style="width:130px;">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% data.forEach(function(item){ %>
+        <tr>
+            <td><%= item.id_barang %></td>
+            <td><%= item.nama_barang %></td>
+            <td><%= item.kategori %></td>
+            <td><%= item.jumlah_barang %></td>
+            <td><%= item.ruangan %></td>
+            <td><%= item.asal_perolehan %></td>
+            <td><%= item.kondisi %></td>
+            <td><%= item.tahun_perolehan %></td>
+            <td><%= item.keterangan ? item.keterangan : '-' %></td>
+            <td>
+               <%
+                let cleanLink = item.link ? item.link.trim() : "";
+                let urlPattern = /^https?:\/\/.+/i;
+                let finalLink = urlPattern.test(cleanLink) ? cleanLink : "https://" + cleanLink;
+                %>
+
+                <% if (cleanLink !== "") { %>
+                    <a href="<%= finalLink %>" 
+                    target="_blank" 
+                    rel="noopener noreferrer">
+                    🔗 Buka Link
+                    </a>
+                <% } else { %>
+                    -
+                <% } %>
+            </td>
+            <td>
+            <% if(item.gambar_barang){ %>
+                    <img src="/uploads/<%= item.gambar_barang %>" 
+                        class="preview-img"
+                        data-bs-toggle="modal" 
+                        data-bs-target="#imageModal"
+                        onclick="showImage('/uploads/<%= item.gambar_barang %>')">
+                <% } %>
+             </td>
+            <td class="d-flex gap-2">
+                <a href="/edit/<%= item.id %>" 
+                class="btn btn-sm btn-primary btn-aksi">
+                Edit
+                </a>
+
+                <a href="/delete/<%= item.id %>" 
+                class="btn btn-sm btn-danger btn-aksi"
+                onclick="return confirm('Yakin hapus data ini?')">
+                Delete
+                </a>
+            </td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+           
+        </div>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.body.classList.add("loaded");
+});
+</script>
+
+ <!-- Modal Preview Gambar -->
+            <div class="modal fade" id="imageModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                <div class="modal-body text-center">
+                    <img id="modalImage" src="" class="img-fluid">
+                </div>
+                </div>
+            </div>
+            </div>
+
+            <script>
+                function showImage(src){
+                    document.getElementById('modalImage').src = src;
+                }
+                </script>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById("exportBtn").addEventListener("click", function () {
+    const btn = this;
+    const originalText = btn.innerHTML;
+
+    btn.innerHTML = "⏳ Processing...";
+    btn.disabled = true;
+
+    setTimeout(function() {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }, 2000); // 2 detik
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventaris AIOT</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar-custom ">
+    <div class="container navbar-content ">
+
+        <!-- LEFT SIDE -->
+        <div class="navbar-left">
+            <img src="/images/logo-univ.png" class="logo-img">
+            <img src="/images/logo-fsm.png" class="logo-img">
+            <img src="/images/logo-aiot.png" class="logo-img">
+
+            <div class="navbar-text">
+                <span class="navbar-title">
+                    INVENTARIS LAB AIOT
+                </span>
+                <span class="navbar-sub">
+                     Sistem Manajemen Inventaris Laboratorium
+                </span>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+            <div class="navbar-right">
+
+            <a href="/" class="btn btn-light btn-nav">
+                + Input Inventaris
+            </a>
+
+            <a href="/list" class="btn btn-light btn-nav">
+                📋 Data Inventaris
+            </a>
+
+            <a href="/logout" class="btn btn-danger btn-nav btn-logout">
+            ⎋ Logout
+            </a>
+              
+
+</div>
+
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+    
+<div class="mb-4">
+    <h4 class="fw-bold text-primary mb-1">
+        Form Tambah Barang Inventaris
+    </h4>
+    <small class="text-muted">
+        Silakan isi data barang dengan lengkap dan benar.
+    </small>
+    <hr>
+</div>
+
+<form action="/add" method="POST" enctype="multipart/form-data">
+
+<div class="row">
+
+    
+    <!-- NAMA BARANG -->
+    <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Nama Barang</label>
+        <input type="text" name="nama_barang" class="form-control"
+               placeholder="Masukkan nama barang" required>
+    </div>
+
+    <!-- ID BARANG -->
+    <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">ID Barang</label>
+        <input type="text" name="id_barang" id="id_barang"
+               class="form-control bg-light"
+               placeholder="ID barang akan terisi otomatis"
+               readonly>
+    </div>
+
+    <!-- KATEGORI -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label fw-semibold">Kategori</label>
+        <div class="input-group">
+            <select class="form-select" name="kategori" id="kategoriSelect" required>
+                <option value="">-- Pilih Kategori --</option>
+                <% kategori.forEach(function(k){ %>
+                    <option value="<%= k.nama_kategori %>">
+                        <%= k.nama_kategori %>
+                    </option>
+                <% }) %>
+            </select>
+            <button type="button" class="btn btn-outline-primary"
+                data-bs-toggle="modal" data-bs-target="#kategoriModal">+</button>
+        </div>
+    </div>
+
+    <!-- RUANGAN -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label fw-semibold">Ruangan</label>
+        <div class="input-group">
+            <select class="form-select" name="ruangan" id="ruanganSelect" required>
+                <option value="">-- Pilih Ruangan --</option>
+                <% ruangan.forEach(function(r){ %>
+                    <option value="<%= r.nama_ruangan %>">
+                        <%= r.nama_ruangan %>
+                    </option>
+                <% }) %>
+            </select>
+            <button type="button" class="btn btn-outline-primary"
+                data-bs-toggle="modal" data-bs-target="#ruanganModal">+</button>
+        </div>
+    </div>
+
+    <!-- KONDISI -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label fw-semibold">Kondisi</label>
+        <div class="input-group">
+            <select class="form-select" name="kondisi" id="kondisiSelect" required>
+                <option value="">-- Pilih Kondisi --</option>
+                <% kondisi.forEach(function(k){ %>
+                    <option value="<%= k.nama_kondisi %>">
+                        <%= k.nama_kondisi %>
+                    </option>
+                <% }) %>
+            </select>
+            <button type="button" class="btn btn-outline-primary"
+                data-bs-toggle="modal" data-bs-target="#kondisiModal">+</button>
+        </div>
+    </div>
+
+    <!-- JUMLAH -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label fw-semibold">Jumlah</label>
+        <input type="number" name="jumlah_barang"
+               class="form-control"
+               placeholder="Masukan jumlah barang">
+    </div>
+
+    <!-- ASAL PEROLEHAN -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label fw-semibold">Asal Perolehan</label>
+        <input type="text" name="asal_perolehan"
+               class="form-control"
+               placeholder="Masukan asal perolehan">
+    </div>
+
+    <!-- TAHUN -->
+    <div class="col-md-4 mb-3">
+        <label class="form-label fw-semibold">Tahun Perolehan</label>
+        <input type="number" name="tahun_perolehan"
+               class="form-control"
+               placeholder="Masukan tahun perolehan">
+    </div>
+
+    <!-- KETERANGAN -->
+    <div class="col-12 mb-3">
+        <label class="form-label fw-semibold">Keterangan</label>
+        <textarea name="keterangan"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Tambahkan keterangan tambahan jika ada"></textarea>
+    </div>
+
+    <!-- LINK -->
+    <div class="col-12 mb-3">
+        <label class="form-label fw-semibold">Link Referensi</label>
+        <input type="url" name="link"
+               class="form-control"
+               placeholder="https://contoh.com">
+    </div>
+
+            <!-- GAMBAR -->
+           <div class="mb-4">
+
+    <label class="form-label fw-semibold">
+        Upload Gambar Barang
+    </label>
+
+    <input type="file"
+           name="gambar_barang"
+           id="gambarInput"
+           class="form-control"
+           accept="image/*">
+
+    <!-- PREVIEW DI BAWAH -->
+    <div class="image-preview-box mt-3 text-center">
+        <img id="previewImage"
+             src="https://via.placeholder.com/300x200?text=Belum+Ada+Gambar"
+             class="preview-image"
+             data-bs-toggle="modal"
+             data-bs-target="#imageModal">
+    </div>
+
+</div>
+
+
+<div class="d-flex gap-2 mt-4">
+    <button type="submit" class="btn btn-primary px-4 fw-semibold">
+        Simpan Barang
+    </button>
+
+    <a href="/" class="btn btn-outline-secondary px-4">
+        Batal
+    </a>
+</div>
+
+</form>
+        </div>
+    </div>
+</div>
+
+</div>
+<!-- Modal Tambah Kategori -->
+<div class="modal fade" id="kategoriModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Tambah Kategori</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input type="text" id="kategoriBaru" class="form-control"
+               placeholder="Nama Kategori Baru">
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary"
+                data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary"
+                onclick="tambahKategori()">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Modal Tambah Ruangan -->
+<div class="modal fade" id="ruanganModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Tambah Ruangan</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input type="text" id="ruanganBaru" class="form-control"
+               placeholder="Nama Ruangan Baru">
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary"
+                data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary"
+                onclick="tambahRuangan()">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah Kondisi -->
+<div class="modal fade" id="kondisiModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Tambah Kondisi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input type="text" id="kondisiBaru" class="form-control"
+               placeholder="Nama Kondisi Baru">
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary"
+                data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary"
+                onclick="tambahKondisi()">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function tambahKategori() {
+    const nama = document.getElementById("kategoriBaru").value;
+
+    fetch("/add-kategori", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "nama_kategori=" + encodeURIComponent(nama)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            const select = document.getElementById("kategoriSelect");
+
+            const option = document.createElement("option");
+            option.value = data.nama;
+            option.text = data.nama;
+            option.selected = true;
+
+            select.appendChild(option);
+
+            document.getElementById("kategoriBaru").value = "";
+
+            const modal = bootstrap.Modal.getInstance(
+                document.getElementById("kategoriModal")
+            );
+            modal.hide();
+        } else {
+            alert("Gagal menambahkan kategori");
+        }
+    });
+}
+function tambahRuangan() {
+    const nama = document.getElementById("ruanganBaru").value;
+
+    fetch("/add-ruangan", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "nama_ruangan=" + encodeURIComponent(nama)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            const select = document.getElementById("ruanganSelect");
+
+            const option = document.createElement("option");
+            option.value = data.nama;
+            option.text = data.nama;
+            option.selected = true;
+
+            select.appendChild(option);
+
+            document.getElementById("ruanganBaru").value = "";
+
+            bootstrap.Modal.getInstance(
+                document.getElementById("ruanganModal")
+            ).hide();
+        }
+    });
+}
+
+function tambahKondisi() {
+    const nama = document.getElementById("kondisiBaru").value;
+
+    fetch("/add-kondisi", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "nama_kondisi=" + encodeURIComponent(nama)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            const select = document.getElementById("kondisiSelect");
+
+            const option = document.createElement("option");
+            option.value = data.nama;
+            option.text = data.nama;
+            option.selected = true;
+
+            select.appendChild(option);
+
+            document.getElementById("kondisiBaru").value = "";
+
+            bootstrap.Modal.getInstance(
+                document.getElementById("kondisiModal")
+            ).hide();
+        }
+    });
+}
+
+</script>
+
+<script>
+document.getElementById("kategoriSelect").addEventListener("change", function() {
+
+    const kategori = this.value;
+
+    const kodeMap = {
+        "Perabot & Furnitur": "PF",
+        "Perangkat Komputer & Jaringan": "PKJ",
+        "Perangkat Audio Visual": "PAV",
+        "Peralatan Pendukung & Lain-lain": "PPL",
+        "Peralatan Prototipe / Penelitian": "PPP"
+    };
+
+    const prefix = kodeMap[kategori];
+
+    if (!prefix) return;
+
+    fetch(`/generate-id/${prefix}`)
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("id_barang").value = data.id;
+        });
+});
+</script>
+
+<div class="modal fade" id="imageModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark border-0">
+      <div class="modal-body text-center p-2">
+        <img id="modalImage" class="img-fluid rounded">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+const input = document.getElementById("gambarInput");
+const preview = document.getElementById("previewImage");
+const modalImage = document.getElementById("modalImage");
+
+input.addEventListener("change", function(e) {
+
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        preview.src = event.target.result;
+        modalImage.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+preview.addEventListener("click", function(){
+    modalImage.src = preview.src;
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.body.classList.add("loaded");
+});
+</script>
+
+
+
+</body>
+</html>
